@@ -70,20 +70,7 @@ export default function AdminLayout() {
                         to="/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '10px 14px',
-                            background: 'rgba(255,255,255,0.06)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            borderRadius: 10,
-                            color: '#93c5fd',
-                            textDecoration: 'none',
-                            fontSize: 12,
-                            fontWeight: 600,
-                            transition: 'all 0.2s',
-                        }}
+                        className="admin-public-link"
                     >
                         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#34d399', display: 'inline-block' }} />
@@ -96,27 +83,13 @@ export default function AdminLayout() {
                 </div>
 
                 {/* Main Navigation */}
-                <nav style={{ flex: 1, padding: '12px 14px', overflowY: 'auto' }}>
+                <nav className="admin-sidebar-nav" style={{ flex: 1, padding: '12px 14px', overflowY: 'auto' }}>
                     <div style={{ color: '#64748b', fontSize: 10, fontWeight: 700, padding: '8px 12px', textTransform: 'uppercase', letterSpacing: 1.2 }}>Main Menu</div>
                     {navItems.map(item => (
                         <NavLink
                             key={item.path}
                             to={item.path}
-                            style={({ isActive }) => ({
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 12,
-                                padding: '11px 14px',
-                                borderRadius: 10,
-                                color: isActive ? '#fff' : '#94a3b8',
-                                background: isActive ? 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)' : 'transparent',
-                                boxShadow: isActive ? '0 4px 14px rgba(37,99,235,0.3)' : 'none',
-                                textDecoration: 'none',
-                                fontSize: 13.5,
-                                fontWeight: isActive ? 700 : 500,
-                                marginBottom: 4,
-                                transition: 'all 0.15s ease-in-out',
-                            })}
+                            className={({ isActive }) => `admin-nav-link${isActive ? ' is-active' : ''}`}
                         >
                             <item.icon />
                             {item.label}
@@ -153,21 +126,7 @@ export default function AdminLayout() {
                     )}
                     <button
                         onClick={handleLogout}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 10,
-                            padding: '10px 14px',
-                            color: '#f87171',
-                            background: 'rgba(239,68,68,0.08)',
-                            border: '1px solid rgba(239,68,68,0.15)',
-                            borderRadius: 10,
-                            cursor: 'pointer',
-                            fontSize: 13,
-                            fontWeight: 600,
-                            width: '100%',
-                            transition: 'all 0.2s',
-                        }}
+                        className="admin-logout-btn"
                     >
                         <LogoutIcon />
                         Sign Out
